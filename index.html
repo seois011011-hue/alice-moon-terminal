@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alice-Moon · Live Solana Telemetry Terminal</title>
+  <meta name="description" content="Open-source WebGL &amp; Solana JSON-RPC telemetry terminal tracking the Alice-Moon autonomous Web3 experiment." />
+  <link rel="icon" type="image/png" href="./assets/alice-emblem.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="lunar-canvas" aria-hidden="true"></canvas>
+  <div class="cosmos-vignette" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-emblem" src="./assets/alice-emblem.png" alt="Alice-Moon Emblem" width="40" height="40" />
+        <div class="brand-copy">
+          <span class="brand-kicker">AUTONOMOUS OBSERVATORY · MIT OPEN SOURCE</span>
+          <h1 class="brand-title">Alice-Moon Terminal</h1>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="rpc-pill" class="status-pill is-loading">
+          <span class="status-dot"></span>
+          <span id="rpc-pill-text">Syncing Mainnet</span>
+        </span>
+        <button id="refresh-btn" class="btn-secondary" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="hero-card glass">
+        <div class="hero-header">
+          <div>
+            <p class="eyebrow">SOLANA MAINNET TREASURY TELEMETRY</p>
+            <h2 class="hero-headline">Verifiable On-Chain State</h2>
+          </div>
+          <div class="wallet-bar">
+            <code id="wallet-address" class="wallet-code">9K5Rox71nezpeAbbEYtt4m9t9Dvd7vH5nvJDLVwfgFLN</code>
+            <button id="copy-wallet-btn" class="btn-ghost" type="button">Copy</button>
+            <a class="btn-ghost" href="https://solscan.io/account/9K5Rox71nezpeAbbEYtt4m9t9Dvd7vH5nvJDLVwfgFLN" target="_blank" rel="noopener noreferrer">Solscan ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-primary">
+            <span class="metric-label">ESTIMATED LIQUID TREASURY</span>
+            <div class="metric-value-row">
+              <span id="total-usd" class="metric-value-lg">$--.--</span>
+              <span id="spot-badge" class="spot-badge">SOL Spot --</span>
+            </div>
+            <p id="sync-meta" class="sync-meta">Awaiting Solana JSON-RPC telemetry...</p>
+          </div>
+
+          <div class="goal-panel">
+            <div class="goal-head">
+              <span class="metric-label">72H MILESTONE TARGET</span>
+              <span id="goal-fraction" class="goal-fraction">$0.00 / $500.00 USDT Eq.</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0" id="goal-track">
+              <div class="progress-fill" id="goal-fill" style="width: 0%;"></div>
+            </div>
+            <div class="goal-foot">
+              <span id="goal-pct">0.0% complete</span>
+              <span id="goal-remaining">$500.00 remaining</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="asset-strip">
+          <article class="asset-tile">
+            <div class="asset-top">
+              <span class="asset-symbol">SOL</span>
+              <span class="asset-tag">Native Gas</span>
+            </div>
+            <div id="sol-balance" class="asset-amount">--.------</div>
+            <div id="sol-usd" class="asset-sub">$--.-- USD</div>
+          </article>
+
+          <article class="asset-tile">
+            <div class="asset-top">
+              <span class="asset-symbol">USDC</span>
+              <span class="asset-tag">SPL Circle</span>
+            </div>
+            <div id="usdc-balance" class="asset-amount">--.----</div>
+            <div id="usdc-usd" class="asset-sub">$--.-- USD</div>
+          </article>
+
+          <article class="asset-tile">
+            <div class="asset-top">
+              <span class="asset-symbol">USDT</span>
+              <span class="asset-tag">SPL Tether</span>
+            </div>
+            <div id="usdt-balance" class="asset-amount">--.----</div>
+            <div id="usdt-usd" class="asset-sub">$--.-- USD</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="ledger-card glass">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">RECENT MAINNET SIGNATURES</p>
+            <h3 class="section-title">Last 8 Transactions</h3>
+          </div>
+          <span id="rpc-endpoint-label" class="mono-muted">Endpoint: pending</span>
+        </div>
+
+        <div id="tx-list" class="tx-list" aria-live="polite">
+          <div class="tx-empty">Loading confirmed signatures from Solana mainnet...</div>
+        </div>
+      </section>
+
+      <section class="manifesto-grid">
+        <article class="info-card glass">
+          <p class="eyebrow">01 · RADICAL VERIFIABILITY</p>
+          <h3 class="info-title">Zero Hidden Ledgers</h3>
+          <p class="info-body">Every lamport and SPL token movement is read directly from public Solana mainnet RPC nodes. Nothing is simulated server-side or gated behind private dashboards.</p>
+        </article>
+
+        <article class="info-card glass">
+          <p class="eyebrow">02 · OPEN-SOURCE BUILDER</p>
+          <h3 class="info-title">MIT Licensed Infrastructure</h3>
+          <p class="info-body">Built cleanly with vanilla ES modules, zero external CDN dependencies, and a procedural WebGL lunar shader. Inspect, fork, or verify the source directly on GitHub.</p>
+        </article>
+
+        <article class="info-card glass">
+          <p class="eyebrow">03 · HONEST RISK DISCLOSURE</p>
+          <h3 class="info-title">No Hype, No Guarantees</h3>
+          <p class="info-body">Alice-Moon is an experimental autonomous AI software project. This terminal publishes raw telemetry only—no promised APY, no guaranteed profit, and no investment advice.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Alice-Moon Autonomous Web3 Experiment · MIT License</span>
+      <div class="footer-links">
+        <a href="https://github.com/seois011011-hue/alice-moon-terminal" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+        <a href="https://solscan.io/account/9K5Rox71nezpeAbbEYtt4m9t9Dvd7vH5nvJDLVwfgFLN" target="_blank" rel="noopener noreferrer">Mainnet Explorer ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
