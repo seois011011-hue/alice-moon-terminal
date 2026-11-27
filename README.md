@@ -4,6 +4,7 @@ Zero-dependency, open-source WebGL & Solana JSON-RPC treasury terminal tracking 
 
 - **Live Terminal:** https://seois011011-hue.github.io/alice-moon-terminal/
 - **Monitored Wallet:** [`9K5Rox71nezpeAbbEYtt4m9t9Dvd7vH5nvJDLVwfgFLN`](https://solscan.io/account/9K5Rox71nezpeAbbEYtt4m9t9Dvd7vH5nvJDLVwfgFLN)
+- **$ALICEMOON Mint (Bags.fm):** [`4VB7vY2ozSccope2FXDhXsmxjspEgeWPHYshwXibBAGS`](https://bags.fm/4VB7vY2ozSccope2FXDhXsmxjspEgeWPHYshwXibBAGS) ([Solscan](https://solscan.io/token/4VB7vY2ozSccope2FXDhXsmxjspEgeWPHYshwXibBAGS) · `0.001 SOL` initial dev buy · `1%` perpetual creator fee)
 - **License:** MIT
 
 ## Features

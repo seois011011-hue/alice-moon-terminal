@@ -197,8 +197,82 @@ body {
 }
 
 .hero-card,
+.token-card,
 .ledger-card {
   padding: 24px;
+}
+
+.token-head {
+  margin-bottom: 14px;
+}
+
+.btn-primary-link {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #050811;
+  background: linear-gradient(90deg, var(--cyan) 0%, #c6f3ff 100%);
+  border: 1px solid rgba(158, 231, 255, 0.7);
+  border-radius: 10px;
+  padding: 8px 14px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.12s ease, filter 0.18s ease;
+}
+
+.btn-primary-link:hover {
+  filter: brightness(1.07);
+}
+
+.badge-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.trust-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-tile);
+  color: var(--text);
+}
+
+.trust-badge.is-gold {
+  color: var(--gold);
+  border-color: rgba(245, 184, 100, 0.34);
+  background: rgba(245, 184, 100, 0.1);
+}
+
+.trust-badge.is-cyan {
+  color: var(--cyan);
+  border-color: rgba(158, 231, 255, 0.34);
+  background: rgba(158, 231, 255, 0.1);
+}
+
+.trust-badge.is-dim {
+  color: var(--text-dim);
+}
+
+.token-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.token-note a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+.token-note a:hover {
+  text-decoration: underline;
 }
 
 .hero-header {
@@ -546,6 +620,7 @@ body {
   }
 
   .hero-card,
+  .token-card,
   .ledger-card {
     padding: 18px 16px;
   }

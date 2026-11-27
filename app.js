@@ -1,4 +1,5 @@
 const WALLET_ADDRESS = "9K5Rox71nezpeAbbEYtt4m9t9Dvd7vH5nvJDLVwfgFLN";
+const TOKEN_MINT = "4VB7vY2ozSccope2FXDhXsmxjspEgeWPHYshwXibBAGS";
 const USDC_ATA = "H4GHwSjzVeSqPnQCnJ7pwqof46EwDsn4fcXrzfGQvLVA";
 const USDT_ATA = "GE2vUE6jrCabQv4QPRqSVvYzwzvAzcJ37SUoBp1K1oL1";
 const TARGET_USD = 500;
@@ -8,10 +9,10 @@ const RPC_ENDPOINTS = [
 ];
 
 const BASELINE_SNAPSHOT = {
-  sol: 0.048499591,
-  usdc: 31.330349,
+  sol: 0.07964964,
+  usdc: 26.380349,
   usdt: 0,
-  spotUsd: 73.61,
+  spotUsd: 73.48,
   note: "Cached Mainnet Snapshot (RPC rate-limited or offline)"
 };
 
@@ -409,6 +410,22 @@ els.copyWalletBtn.addEventListener("click", async () => {
     els.copyWalletBtn.textContent = "Copy manually";
   }
 });
+
+const copyMintBtn = document.getElementById("copy-mint-btn");
+if (copyMintBtn) {
+  copyMintBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(TOKEN_MINT);
+      const prev = copyMintBtn.textContent;
+      copyMintBtn.textContent = "Copied!";
+      setTimeout(() => {
+        copyMintBtn.textContent = prev;
+      }, 1500);
+    } catch {
+      copyMintBtn.textContent = "Copy manually";
+    }
+  });
+}
 
 els.refreshBtn.addEventListener("click", () => {
   syncTelemetry();
